@@ -19,6 +19,39 @@ public:
         ++(*count);
     }
 
+    SharedPtr(SharedPtr&& other){
+        ptr = other.ptr;
+        count = other.count;
+        other.ptr = nullptr;
+        other.count = nullptr;
+    }
+
+    SharedPtr& operator=(const SharedPtr& other){
+        if (this == &other) return *this;
+        reset();
+        
+        ptr = other.ptr;
+        count = other.count;
+
+        if (count != nullptr)
+            ++(*count);
+
+        return *this;
+    }
+
+    SharedPtr& operator=(SharedPtr&& other){
+        if (this == &other) return *this;
+
+        reset();
+        ptr = other.ptr;
+        count = other.count;
+
+        other.ptr = nullptr;
+        other.count = nullptr;
+
+        return *this;
+    }
+
     ~SharedPtr() {
         if (count == nullptr) return;
 
@@ -30,6 +63,10 @@ public:
         }
     }
 
+    T& operator*() const{
+        return *ptr;
+    }
+
     int use_count() const{
         if (count == nullptr) return 0;
 
@@ -37,6 +74,7 @@ public:
     }
 
     void reset(){
+        if (count == nullptr) return;
         --(*count);
 
         if (*count == 0) {
@@ -70,6 +108,17 @@ int main() {
     }
 
     std::cout << p2.use_count() << '\n'; //still 2 because destr are called for p4, p5
+
+    
+    SharedPtr<int> p6(new int(10));
+    SharedPtr<int> p7(std::move(p6));
+    SharedPtr<int> p8(new int(15));
+    
+    std::cout << *p7<< '\n'; //10
+
+    p8 = std::move(p7);
+    std::cout << *p8<< '\n'; //10
+
 
 
     return 0;
