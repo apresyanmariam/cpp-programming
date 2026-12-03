@@ -30,6 +30,18 @@ class MyVector{
             }
         }
 
+        MyVector(MyVector&& v) {
+            size_v = v.size_v;
+            capacity_v = v.capacity_v;
+            arr = v.arr;
+
+            v.arr = nullptr;
+            v.size_v = 0;
+            v.capacity_v = 0;
+        }
+
+
+
         void push_back_v(const T& num){
             
             if(size_v == capacity_v){
@@ -86,6 +98,23 @@ class MyVector{
             return *this;
         }
 
+        MyVector& operator= (MyVector&& v){
+            if(this != &v){
+                for (int i = 0; i < size_v; i++) {
+                    std::destroy_at(&arr[i]);
+                }
+                ::operator delete(arr);
+                size_v = v.size_v;
+                capacity_v = v.capacity_v;
+                arr = v.arr;
+
+                v.arr = nullptr;
+                v.size_v = 0;
+                v.capacity_v = 0;
+            }
+            return *this;
+        }
+
         MyVector operator+ (const MyVector& v2) const{
             MyVector new_vector(size_v + v2.size_v);
             for(int i = 0; i < size_v; i++){
@@ -124,23 +153,23 @@ class MyVector{
 
 int main(){
 
-    MyVector<MyVector<int>> v;
-    MyVector<int> row1;
-    MyVector<int> row2;
-    row1.push_back_v(15);
-    row1.push_back_v(2);
-    row1.push_back_v(7);
-    row2.push_back_v(4);
-    row2.push_back_v(1);
-    row2.push_back_v(6);
-    v.push_back_v(row1);
-    v.push_back_v(row2);
+    // MyVector<MyVector<int>> v;
+    // MyVector<int> row1;
+    // MyVector<int> row2;
+    // row1.push_back_v(15);
+    // row1.push_back_v(2);
+    // row1.push_back_v(7);
+    // row2.push_back_v(4);
+    // row2.push_back_v(1);
+    // row2.push_back_v(6);
+    // v.push_back_v(row1);
+    // v.push_back_v(row2);
 
-    std::cout<<v[1][2];
+    // std::cout<<v[1][2];
 
-    v[0].push_back_v(5);
+    // v[0].push_back_v(5);
     
-    std::cout<<v[0][3];
+    // std::cout<<v[0][3];
 
 
 
@@ -187,6 +216,16 @@ int main(){
     // cout<< v[2];
     // v[2] = 8;
     // cout<< v[2];
+
+
+    MyVector<int> v1(5);
+    v1.push_back_v(1);
+    MyVector<int> v2 = std::move(v1); //works move constructor
+    std::cout<<v2[0];
+
+    MyVector<int> v3(10);
+    v3 = std::move(v2); //works move op=
+    std::cout<<v3[0];
 
 
     return 0;
