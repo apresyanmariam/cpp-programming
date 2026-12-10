@@ -14,6 +14,40 @@ class MyList{
         Node* tail = nullptr;
     
     public:
+        class Iterator{
+            private: Node* ptr;
+            public:
+            Iterator(Node* p) : ptr(p){}
+
+            T& operator*() const{
+                return ptr->data;
+            }
+
+            Iterator& operator++(){
+                ptr = ptr->next;
+                return *this;
+            }
+
+            Iterator& operator--(){
+                ptr = ptr->prev;
+                return *this;
+            }
+
+            bool operator!=(const Iterator& other) const{
+                return ptr != other.ptr;
+            }
+
+        };
+
+        Iterator begin(){
+            return Iterator(head);
+        }
+
+        Iterator end(){
+            return Iterator(nullptr);
+        }
+
+
         void push_back(const T& value){
             Node* newNode = new Node();
             if(tail == nullptr){
@@ -74,6 +108,8 @@ class MyList{
             if(pos < 0)return;
             Node* new_node = new Node();
             if (pos == 0) {
+                new_node->data = value;
+                new_node->prev = nullptr;
                 new_node->next = head;
                 if (head != nullptr)
                     head->prev = new_node;
@@ -148,6 +184,10 @@ int main(){
     l.erase(0);
     // l.~MyList();
     l.print_all();
+
+    for (auto it = l.begin(); it != l.end(); ++it){
+        std::cout << *it << " ";
+    }
 
     return 0;
 }
