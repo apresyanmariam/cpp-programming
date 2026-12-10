@@ -13,6 +13,37 @@ class MyVector{
         int capacity_v;
     
     public:
+        class Iterator{
+            private: T* ptr;
+            public:
+            Iterator(T* p) : ptr(p){}
+
+            T& operator*() const{
+                return *ptr;
+            }
+
+            Iterator& operator++(){
+                ++ptr;
+                return *this;
+            }
+
+            bool operator!=(const Iterator& other) const{
+                return ptr != other.ptr;
+            }
+
+            bool operator==(const Iterator& other) const{
+                return ptr == other.ptr;
+            }
+        };
+
+        Iterator begin(){
+            return Iterator(arr);
+        }
+
+        Iterator end(){
+            return Iterator(arr + size_v);
+        }
+
 
         MyVector(int n = 0){
             size_v = 0;
@@ -175,9 +206,13 @@ int main(){
 
 
 
-    // MyVector<int> a;
-    // a.push_back_v(10);
-    // a.push_back_v(20);
+    MyVector<int> a;
+    a.push_back_v(10);
+    a.push_back_v(20);
+
+    for (auto it = a.begin(); it != a.end(); ++it) {
+        std::cout << *it << " ";
+    }
 
     //copy constructor is called not operator=
     //same as MyVector<int> b(a)
