@@ -2,56 +2,61 @@
 #include <vector>
 using namespace std;
 
-void merge(vector<int>& v, int left, int mid, int right, auto comp) {
+void merge(auto left, auto mid, auto right, auto comp) {
 
     vector<int> temp;
 
-    int i = left;
-    int j = mid + 1;
+    auto i = left;
+    auto j = mid;
 
-    while (i <= mid && j <= right) {
-        if (comp(v[i], v[j])) {
-            temp.push_back(v[i++]);
+    while (i != mid && j != right) {
+        if (comp(*i, *j)) {
+            temp.push_back(*i++);
         } else {
-            temp.push_back(v[j++]);
+            temp.push_back(*j++);
         }
     }
 
-    while (i <= mid)
-        temp.push_back(v[i++]);
+    while (i != mid)
+        temp.push_back(*i++);
 
-    while (j <= right)
-        temp.push_back(v[j++]);
+    while (j != right)
+        temp.push_back(*j++);
 
-    for (int k = 0; k < temp.size(); k++)
-        v[left + k] = temp[k];
+    auto t = temp.begin();
+    for (auto it = left; it != right; ++it){
+        *it = *t;
+        ++t;
+    }
 }
 
-void mergeSort(vector<int>& v, int left, int right, auto comp) {
+void mergeSort(auto left, auto right, auto comp) {
 
-    if (left >= right) return;
+    if (left == right || left + 1 == right) return;
 
-    int mid = left + (right - left) / 2;
+    auto mid = left + (right - left) / 2;
 
-    mergeSort(v, left, mid, comp);
-    mergeSort(v, mid + 1, right, comp);
+    mergeSort(left, mid, comp);
+    mergeSort(mid, right, comp);
 
-    merge(v, left, mid, right, comp);
+    merge(left, mid, right, comp);
 }
 
 int main() {
     vector<int> v = {8, 3, 4, 7, 2, 5, 6, 1};
-
-    mergeSort(v, 0, v.size() - 1,
-              [](int a, int b) {
-                  return a > b; //descending order
+    int count = 0;
+    mergeSort(v.begin(), v.end(),
+              [&count](int a, int b) {
+                count++;
+                return a > b; //descending order
               });
-
+    cout << count;
+            
     for (int x : v) cout << x << " ";
 
 
     //1 3 5 7 2 4 6 8
-    mergeSort(v, 0, v.size() - 1,
+    mergeSort(v.begin(), v.end(),
         [](int a, int b) {
             if (a % 2 != b % 2) return a % 2 != 0; //odds first
             return a < b; //if both odd or even ascending order
