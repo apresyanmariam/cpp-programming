@@ -13,6 +13,7 @@
 #include <QScreen>
 #include <QGuiApplication>
 #include <QTimer>
+#include <QSizePolicy>
 
 QWidget *GameWindow::createPage()
 {
@@ -265,7 +266,8 @@ GameWindow::GameWindow(QWidget *parent)
     : QWidget(parent)
 {
     setWindowTitle("Snake Game");
-    setFixedSize(840, 480);
+    setMinimumSize(840, 480);
+    resize(840, 480);
 
     setupStyle();
 

@@ -1,14 +1,15 @@
 
 #include "GameBoard.h"
 #include "Game.h"
-
+#include <QSizePolicy>
 #include <QPainter>
 #include <QKeyEvent>
 
 GameBoard::GameBoard(QWidget *parent)
     : QWidget(parent)
 {
-    setFixedSize(600, 400);
+    setMinimumSize(600, 400);
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     setFocusPolicy(Qt::StrongFocus);
 }
 
@@ -27,6 +28,15 @@ void GameBoard::paintEvent(QPaintEvent *)
     const int rows = 20;
 
     painter.fillRect(rect(), QColor("#101713"));
+    double scaleX = width() / 600.0;
+    double scaleY = height() / 400.0;
+    double scale = qMin(scaleX, scaleY);
+
+    double offsetX = (width() - 600 * scale) / 2;
+    double offsetY = (height() - 400 * scale) / 2;
+
+    painter.translate(offsetX, offsetY);
+    painter.scale(scale, scale);
     painter.setPen(QColor("#29372e"));
 
     for (int x = 0; x <= cols; x++)
