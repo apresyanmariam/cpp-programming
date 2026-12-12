@@ -17,9 +17,15 @@ void Game::generateObstacles() {
     std::uniform_int_distribution<int> xDist(0, boardWidth - 1);
     std::uniform_int_distribution<int> yDist(0, boardHeight - 1);
 
+    Point head = snake.getBody().front();
+
     while (obstacles.size() < 8) {
         Point block{xDist(gen), yDist(gen)};
         bool occupied = false;
+
+        if (std::abs(block.x - head.x) <= 3 && std::abs(block.y - head.y) <= 2){
+            continue; //3 columns and 2 rows gap between starting position of head
+        }
 
         for (const Point& point : snake.getBody()) {
             if (block == point) {
@@ -28,9 +34,11 @@ void Game::generateObstacles() {
             }
         }
 
+        if (occupied) continue;
+
         for (const Point& obstacle : obstacles) {
-            if (block == obstacle) {
-                occupied = true;
+            if (std::abs(block.x - obstacle.x) <= 1 && std::abs(block.y - obstacle.y) <= 1){
+                occupied = true; //checks overlapping and 1 block distance
                 break;
             }
         }

@@ -10,7 +10,7 @@ class Food{
     private:
         Point foodBlock;
         std::mt19937 gen;
-        Point generateFood(const std::deque<Point>& snakeBody, int width, int height);
+        Point generateFood(const std::deque<Point>& snakeBody, const std::vector<Point>& obstacles, int width, int height);
     public:
         Food();
         const Point& getPosition() const;
