@@ -1,10 +1,12 @@
 #include "Game.h"
+#include <fstream>
 
 int Game::bestEasyScore = 0;
 int Game::bestHardScore = 0;
 
 Game::Game(int width, int height): boardWidth(width), boardHeight(height), score(0), gameOver(false){
-    food.respawn(snake.getBody(), obstacles, boardWidth, boardHeight);
+    loadSettings();
+    reset();
 }
 
 void Game::generateObstacles() {
@@ -114,10 +116,16 @@ void Game::changeDirection(int dx, int dy){
 
 void Game::updateBestScore() {
     if (hardMode) {
-        if (score > bestHardScore) bestHardScore = score;
+        if (score > bestHardScore){
+            bestHardScore = score;
+            saveSettings();
+        }
     } 
     else {
-        if (score > bestEasyScore) bestEasyScore = score;
+        if (score > bestEasyScore){
+            bestEasyScore = score;
+            saveSettings();
+        }
     }
 }
 
@@ -165,4 +173,34 @@ const std::vector<Point>& Game::getObstacles() const {
 
 void Game::setHardMode(bool hard) {
     hardMode = hard; //0 means easy mode, 1 means hard mode
+    saveSettings();
+}
+
+bool Game::isHardMode() const {
+    return hardMode;
+}
+
+
+void Game::saveSettings() const{
+    std::ofstream file("settings.txt");
+
+    if (file) {
+        file << bestEasyScore << ' ' << bestHardScore << ' ' << hardMode;
+    }
+}
+
+void Game::loadSettings(){
+    std::ifstream file("settings.txt");
+
+    int easyScore;
+    int hardScore;
+    int savedMode;
+
+    if (file >> easyScore >> hardScore >> savedMode) {
+        if (easyScore >= 0 && hardScore >= 0 && (savedMode == 0 || savedMode == 1)) {
+            bestEasyScore = easyScore;
+            bestHardScore = hardScore;
+            hardMode = (savedMode == 1);
+        }
+    }
 }

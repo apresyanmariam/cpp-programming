@@ -41,4 +41,8 @@ class Game{
         int getBestScore() const;
         const std::vector<Point>& getObstacles() const;
         void setHardMode(bool hard);
+
+        void loadSettings();
+        void saveSettings() const;
+        bool isHardMode() const;
 };

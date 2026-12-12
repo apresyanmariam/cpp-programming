@@ -75,6 +75,16 @@ void GameWindow::setupMenu()
     QComboBox *difficultyBox = new QComboBox;
     difficultyBox->addItem("Easy");
     difficultyBox->addItem("Hard");
+    // Show the saved mode.
+    difficultyBox->setCurrentIndex(
+        game.isHardMode() ? 1 : 0
+    );
+
+    // Save whenever the selection changes.
+    connect(difficultyBox, &QComboBox::currentIndexChanged,
+            this, [this](int index) {
+        game.setHardMode(index == 1);
+    });
     difficultyBox->setStyleSheet("color: white;");
     QPushButton *startButton = makeButton("START GAME");
     QPushButton *quitButton = makeButton("QUIT");
@@ -130,7 +140,7 @@ void GameWindow::setupGame()
         "color: #65e572; font-size: 22px; font-weight: bold;");
 
     scoreLabel = makeLabel("0", 30);
-    bestScoreLabel = makeLabel("0", 22);
+    bestScoreLabel = makeLabel(QString::number(game.getBestScore()), 22);
     statusLabel = makeLabel("Ready");
 
     side->addWidget(heading);
